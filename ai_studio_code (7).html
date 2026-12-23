@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<meta name="description" content="Robinson | Creador Digital. Explorá y probá los videojuegos que voy creando.">
+<title>Robinson | Creador Digital</title>
+<style>
+:root{
+  --bg:#090b12;
+  --panel:#111622;
+  --panel2:#151d2b;
+  --line:rgba(151,174,214,.14);
+  --text:#f4f7ff;
+  --muted:#9aa7bd;
+  --blue:#39c5ff;
+  --purple:#9b70ff;
+  --green:#70e2b0;
+  --warn:#ffc46b;
+  --danger:#ff6b7d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse at 15% 0%,rgba(36,105,170,.17),transparent 35%),
+    radial-gradient(ellipse at 90% 15%,rgba(122,69,195,.13),transparent 30%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+.hidden{display:none!important}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:40;
+  backdrop-filter:blur(14px);
+  background:rgba(9,11,18,.8);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{
+  min-height:76px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.4px}
+.mark{
+  height:39px;width:39px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;
+  background:linear-gradient(140deg,#31c9ff,#8065ff);
+  color:#07101b;font-size:22px;font-weight:950;box-shadow:0 0 28px #388cff44
+}
+nav{display:flex;gap:24px;color:#b5c0d2;font-size:13px}
+nav a:hover{color:#fff}
+
+.head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.status{
+  font-size:12px;color:#b8c8da;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);
+  padding:7px 12px;border-radius:99px;display:inline-flex;align-items:center;gap:7px;
+  max-width:270px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);flex-shrink:0}
+.dot.guest{background:var(--warn);box-shadow:0 0 10px var(--warn)}
+.dot.reader{background:var(--blue);box-shadow:0 0 10px var(--blue)}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 17px;border-radius:12px;font-size:13px;font-weight:800;
+  border:1px solid var(--line);background:rgba(255,255,255,.05);color:#eaf2ff;
+  cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.primary{background:linear-gradient(100deg,#39c5ff,#8b75ff);color:#07101b;border:0;box-shadow:0 8px 30px #4a9dff35}
+.btn.secondary{background:#ffffff08;color:#e7eefb}
+.btn.danger{background:rgba(255,107,125,.12);border-color:rgba(255,107,125,.3);color:#ff9aa6}
+.btn.sm{padding:8px 12px;font-size:12px;border-radius:10px}
+.btn.xs{padding:6px 10px;font-size:11px;border-radius:8px}
+
+/* Google Button */
+.btn-google{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:12px 14px;border-radius:12px;font-size:14px;font-weight:750;
+  background:#fff;color:#111827;border:1px solid #fff;cursor:pointer;transition:.2s;
+}
+.btn-google:hover{transform:translateY(-1px);filter:brightness(.96)}
+.btn-google:disabled{opacity:.65;cursor:wait}
+
+/* Hero */
+.hero{padding:64px 0 48px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#9fdfff;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(40px,7vw,74px);line-height:.99;letter-spacing:-3.5px;margin:18px 0 18px;font-weight:850}
+h1 span{background:linear-gradient(100deg,#fff 5%,#9bdfff 48%,#ad8bff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:550px;color:#aab6c9;line-height:1.75;font-size:16px;margin:0 0 26px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+
+.hero-art{min-height:300px;position:relative;display:grid;place-items:center}
+.orb{
+  width:min(300px,74vw);aspect-ratio:1;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 35% 30%,#203e64 0,#111a30 42%,#0a0e19 70%);
+  border:1px solid #7dbdff42;box-shadow:0 0 80px #347dff22,inset 0 0 55px #5e8fff18;
+  display:grid;place-items:center
+}
+.orb:before,.orb:after{
+  content:"";position:absolute;inset:-15px;border-radius:50%;border:1px solid transparent;
+  border-top-color:#36c8ff;border-right-color:#a16cff;transform:rotate(-28deg);filter:drop-shadow(0 0 8px #5e9cff)
+}
+.orb:after{inset:13px;border-top-color:#a16cff;border-right-color:#36c8ff;transform:rotate(145deg);opacity:.45}
+.bigR{font-size:145px;line-height:1;font-weight:950;letter-spacing:-14px;color:#eaf5ff;text-shadow:0 4px 0 #667b9b,0 0 35px #4dbdff88;z-index:1}
+.float{position:absolute;background:#121c2b;border:1px solid #8bbfff3b;border-radius:14px;padding:12px 14px;box-shadow:0 12px 35px #0008;color:#dceaff;font-size:12px}
+.float b{display:block;font-size:17px;margin-bottom:3px}
+.f1{top:12%;left:0}.f2{right:-1%;bottom:15%}
+
+/* Admin Bar */
+.admin-bar{
+  margin-bottom:24px;padding:16px 20px;border-radius:16px;
+  background:linear-gradient(110deg,rgba(57,197,255,.1),rgba(155,112,255,.1));
+  border:1px solid rgba(57,197,255,.3);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.admin-bar-info strong{display:block;font-size:14px;color:#eaf5ff;margin-bottom:2px}
+.admin-bar-info span{font-size:12px;color:#a8bdd8}
+.admin-bar-btns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Games Section */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px;flex-wrap:wrap}
+.section-head h2{font-size:27px;letter-spacing:-1px;margin:0 0 7px}
+.section-head p{margin:0;color:var(--muted);font-size:13px}
+.count{font-size:12px;color:#aab7ca;border:1px solid var(--line);border-radius:99px;padding:8px 12px}
+
+.filter-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.input-search{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:10px 14px;font-size:13px;color:var(--text);min-width:240px;outline:none;
+}
+.input-search:focus{border-color:var(--blue)}
+
+.games{padding:16px 0 68px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+  background:linear-gradient(160deg,#141d2b,#0e131e);
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  transition:.25s;min-width:0;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);border-color:#62bfff70;box-shadow:0 16px 45px #0005}
+.cover{height:178px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#142e43,#1a1740)}
+.cover:before{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff05}
+.cover .emoji{font-size:65px;filter:drop-shadow(0 10px 18px #0008);z-index:1}
+.cover.hospital{background:radial-gradient(circle at 70% 20%,#266f87,#10263a 60%,#101725)}
+.cover.market{background:radial-gradient(circle at 70% 20%,#477c58,#183b39 60%,#101725)}
+.cover.city{background:radial-gradient(circle at 70% 20%,#694b9d,#252044 60%,#101725)}
+.cover.cyber{background:radial-gradient(circle at 70% 20%,#1b6ca8,#152042 60%,#0c101d)}
+.cover.sunset{background:radial-gradient(circle at 70% 20%,#a94f6c,#3b1d3f 60%,#111322)}
+.cover-label{position:absolute;left:15px;top:14px;font-size:10px;letter-spacing:1px;text-transform:uppercase;background:#070b13a8;border:1px solid #ffffff20;padding:6px 9px;border-radius:99px;color:#e5f4ff;z-index:2}
+
+.card-body{padding:17px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:17px;margin:0 0 8px}
+.card p{font-size:12.5px;line-height:1.6;color:#9eabc0;min-height:40px;margin:0 0 14px;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tag{font-size:10.5px;color:#9fdcff;background:#37bfff12;border:1px solid #55baff27;padding:6px 8px;border-radius:7px}
+.play-group{display:flex;align-items:center;gap:8px}
+.play{font-size:12px;font-weight:800;color:#b6eaff;display:inline-flex;align-items:center;gap:6px}
+.play:hover{color:#fff}
+.owner-actions{display:flex;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+
+.empty{border:1px dashed #ffffff26;background:#ffffff04;border-radius:18px;padding:28px;text-align:center;color:#aab6c9;grid-column:1/-1}
+.empty strong{display:block;color:#eaf2ff;margin-bottom:7px}
+
+/* About */
+.about{padding:0 0 70px}
+.aboutbox{
+  border:1px solid var(--line);border-radius:20px;padding:25px 28px;
+  background:linear-gradient(110deg,#111a28,#111322);
+  display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap;
+}
+.aboutbox h2{margin:0 0 8px;font-size:20px}
+.aboutbox p{margin:0;color:#aab6c9;font-size:13.5px;line-height:1.7;max-width:650px}
+
+footer{border-top:1px solid var(--line);padding:23px 0;color:#78869c;font-size:11.5px;margin-top:auto}
+.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+/* Modals */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:80;background:rgba(5,7,13,.84);
+  backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px;overflow-y:auto;
+}
+.modal{
+  width:min(440px,100%);background:linear-gradient(160deg,#141d2c,#0d121c);
+  border:1px solid rgba(135,178,240,.24);border-radius:22px;padding:24px;
+  box-shadow:0 24px 70px rgba(0,0,0,.65);
+}
+.modal.wide{width:min(540px,100%)}
+.modal.player{width:min(980px,100%);padding:16px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.modal-head h2{margin:0;font-size:19px;letter-spacing:-.4px}
+.close-x{
+  background:rgba(255,255,255,.06);border:1px solid var(--line);color:#cdd8ea;
+  width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:16px;display:grid;place-items:center;flex-shrink:0;
+}
+.close-x:hover{background:rgba(255,255,255,.12);color:#fff}
+
+.form{display:flex;flex-direction:column;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;font-weight:700;color:#bfd0e8}
+.field input,.field textarea,.field select{
+  background:#0a0f19;border:1px solid var(--line);border-radius:11px;
+  padding:11px 13px;font-size:13.5px;color:#fff;outline:none;width:100%;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:12px;color:var(--muted);line-height:1.55;margin:0}
+.error-msg{
+  font-size:12.5px;color:#ffb4be;background:rgba(255,107,125,.12);
+  border:1px solid rgba(255,107,125,.3);border-radius:10px;padding:9px 12px;
+}
+.divider{display:flex;align-items:center;gap:10px;color:#6e7e98;font-size:11.5px;margin:14px 0}
+.divider:before,.divider:after{content:"";height:1px;flex:1;background:var(--line)}
+
+.emoji-picker{display:flex;gap:6px;flex-wrap:wrap}
+.emoji-opt{
+  background:#0a0f19;border:1px solid var(--line);border-radius:9px;
+  width:36px;height:36px;display:grid;place-items:center;cursor:pointer;font-size:18px;
+}
+
+.iframe-wrap{
+  width:100%;height:min(70vh,580px);border-radius:14px;overflow:hidden;
+  border:1px solid var(--line);background:#05080f;
+}
+.iframe-wrap iframe{width:100%;height:100%;border:0}
+
+.toast{
+  position:fixed;bottom:22px;right:22px;z-index:100;
+  background:#131d2e;border:1px solid rgba(57,197,255,.4);color:#eef6ff;
+  padding:12px 16px;border-radius:12px;font-size:13px;font-weight:650;
+  box-shadow:0 12px 32px rgba(0,0,0,.5);
+}
+
+@media(max-width:760px){
+  .wrap{width:min(100% - 30px,560px)}
+  nav{display:none}
+  .hero{grid-template-columns:1fr;padding:44px 0 32px;gap:12px}
+  .hero-art{min-height:250px}
+  .orb{width:230px}.bigR{font-size:112px}
+  .f1{left:2%;top:7%}.f2{right:0;bottom:8%}
+  h1{letter-spacing:-2.5px}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .cover{height:135px}.cover .emoji{font-size:48px}
+  .card-body{padding:13px}
+  .section-head h2{font-size:23px}
+  .aboutbox{align-items:flex-start;flex-direction:column}
+  .field-row{grid-template-columns:1fr}
+  .input-search{width:100%;min-width:0}
+}
+@media(max-width:450px){
+  .grid{grid-template-columns:1fr}
+  .cover{height:170px}
+  .brand-sub{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-inner">
+    <a class="brand" href="#inicio">
+      <span class="mark">R</span>
+      <span>Robinson <span class="brand-sub" style="color:#9aa9c0;font-weight:500">| Creador Digital</span></span>
+    </a>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#videojuegos">Videojuegos</a>
+      <a href="#sobre-mi">Sobre el proyecto</a>
+    </nav>
+    <div class="head-right" id="headerRight"></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" id="inicio">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> CREACIONES DIGITALES</div>
+      <h1>Ideas que se<br><span>convierten en juegos.</span></h1>
+      <p class="lead" id="heroLead">Este es el espacio donde comparto mis videojuegos, pruebas de jugabilidad y avances. Explorá los proyectos y probalos directamente.</p>
+      <div class="actions">
+        <a class="btn primary" href="#videojuegos">🎮 Explorar videojuegos <span>→</span></a>
+        <a class="btn secondary" href="#sobre-mi">Conocer el proyecto</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="orb"><div class="bigR">R</div></div>
+      <div class="float f1"><b>🎮</b>Videojuegos</div>
+      <div class="float f2"><b>💡</b>Ideas en desarrollo</div>
+    </div>
+  </section>
+
+  <section class="games wrap" id="videojuegos">
+    <!-- Panel exclusivo para robinsonchagas0@gmail.com -->
+    <div class="admin-bar hidden" id="adminBar">
+      <div class="admin-bar-info">
+        <strong>👑 Panel de Creador (Robinson)</strong>
+        <span>Solo vos podés agregar, editar o eliminar juegos. Los invitados y otros correos solo pueden ver y jugar.</span>
+      </div>
+      <div class="admin-bar-btns">
+        <button type="button" class="btn sm primary" id="btnAddGame">+ Agregar juego</button>
+        <button type="button" class="btn sm secondary" id="btnEditProfile">✏ Editar info</button>
+        <button type="button" class="btn sm secondary" id="btnCopyExport">📋 Copiar código</button>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>Mis videojuegos</h2>
+        <p>Proyectos, pruebas y creaciones disponibles para probar.</p>
+      </div>
+      <span class="count" id="gameCount">1 proyecto</span>
+    </div>
+
+    <div class="filter-bar">
+      <input type="search" class="input-search" id="searchGames" placeholder="Buscar videojuego...">
+      <span class="hint" id="accessNotice"></span>
+    </div>
+
+    <div class="grid" id="gameGrid"></div>
+  </section>
+
+  <section class="about wrap" id="sobre-mi">
+    <div class="aboutbox">
+      <div>
+        <h2 id="aboutTitle">Robinson | Creador Digital</h2>
+        <p id="aboutText">Un espacio personal para compartir los videojuegos que voy creando. Acá vas a encontrar pruebas, avances y nuevas versiones a medida que los proyectos crezcan.</p>
+      </div>
+      <span class="tag">HECHO POR ROBINSON</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> Robinson | Creador Digital</span>
+    <span>Hecho con dedicación y muchas pruebas.</span>
+  </div>
+</footer>
+
+<!-- MODAL DE ACCESO (GOOGLE / CORREO / INVITADO) -->
+<div class="modal-backdrop hidden" id="accessModal" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="accessTitle">Acceder al proyecto</h2>
+      <button type="button" class="close-x hidden" id="closeAccessModal" title="Cerrar">✕</button>
+    </div>
+
+    <p class="hint" style="margin-bottom:14px">
+      Entrá rápido con tu cuenta de Google, con otro correo o como invitado. Quienes accedan como invitados o con otro correo solo podrán <strong>ver y probar los juegos</strong>.
+    </p>
+
+    <div id="accessError" class="error-msg hidden" style="margin-bottom:12px"></div>
+
+    <button type="button" class="btn-google" id="btnLoginGoogle">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.9C3.5 21.4 7.4 24 12 24z"/></svg>
+      Continuar con Google
+    </button>
+
+    <div class="divider">o entrá con otro correo</div>
+
+    <form class="form" id="accessForm">
+      <div class="field">
+        <input id="accessEmail" type="email" placeholder="Ingresá tu correo electrónico" required autocomplete="email">
+      </div>
+      <button type="submit" class="btn primary">Acceder con correo</button>
+    </form>
+
+    <div class="divider">o</div>
+
+    <button type="button" class="btn secondary" id="btnGuestAccess" style="width:100%">
+      👁 Entrar como invitado (solo ver y probar)
+    </button>
+  </div>
+</div>
+
+<!-- MODAL PARA AGREGAR / EDITAR JUEGO (SOLO ROBINSON) -->
+<div class="modal-backdrop hidden" id="gameModal" role="dialog" aria-modal="true">
+  <div class="modal wide">
+    <div class="modal-head">
+      <h2 id="gameModalTitle">Agregar videojuego</h2>
+      <button type="button" class="close-x" id="closeGameModal">✕</button>
+    </div>
+    <div id="gameError" class="error-msg hidden" style="margin-bottom:12px"></div>
+    <form class="form" id="gameForm">
+      <input type="hidden" id="editGameId">
+      <div class="field">
+        <label for="gameTitle">Nombre del videojuego</label>
+        <input id="gameTitle" type="text" placeholder="Ej: Hospital Aurora" required maxlength="50">
+      </div>
+      <div class="field">
+        <label for="gameUrl">Enlace para jugar (URL)</label>
+        <input id="gameUrl" type="url" placeholder="https://robin007731.github.io/tu-juego/" required>
+      </div>
+      <div class="field">
+        <label for="gameDesc">Descripción</label>
+        <textarea id="gameDesc" rows="3" placeholder="Contá brevemente de qué trata el juego..." required maxlength="220"></textarea>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="gameCategory">Categoría</label>
+          <select id="gameCategory">
+            <option value="Simulación">Simulación</option>
+            <option value="Arcade">Arcade</option>
+            <option value="Aventura">Aventura</option>
+            <option value="Estrategia">Estrategia</option>
+            <option value="Prototipo">Prototipo</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="gameStatus">Estado</label>
+          <select id="gameStatus">
+            <option value="Disponible para jugar">Disponible para jugar</option>
+            <option value="En desarrollo">En desarrollo</option>
+            <option value="Demo / Prueba">Demo / Prueba</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="gameCover">Estilo de portada</label>
+          <select id="gameCover">
+            <option value="hospital">Azul Océano</option>
+            <option value="market">Verde Esmeralda</option>
+            <option value="city">Violeta Ciudad</option>
+            <option value="cyber">Azul Cyber</option>
+            <option value="sunset">Atardecer Neón</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="gameEmoji">Ícono / Emoji</label>
+          <input id="gameEmoji" type="text" value="🎮" maxlength="4">
+        </div>
+      </div>
+      <div class="emoji-picker" id="emojiPicker">
+        <button type="button" class="emoji-opt">🎮</button>
+        <button type="button" class="emoji-opt">🏥</button>
+        <button type="button" class="emoji-opt">🚀</button>
+        <button type="button" class="emoji-opt">🕹️</button>
+        <button type="button" class="emoji-opt">🧩</button>
+        <button type="button" class="emoji-opt">⚔️</button>
+        <button type="button" class="emoji-opt">🏆</button>
+      </div>
+      <button type="submit" class="btn primary" style="margin-top:6px">Guardar videojuego</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL EDITAR INFO (SOLO ROBINSON) -->
+<div class="modal-backdrop hidden" id="profileModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Editar información del proyecto</h2>
+      <button type="button" class="close-x" id="closeProfileModal">✕</button>
+    </div>
+    <form class="form" id="profileForm">
+      <div class="field">
+        <label for="profLead">Texto principal (Hero)</label>
+        <textarea id="profLead" rows="3" maxlength="240"></textarea>
+      </div>
+      <div class="field">
+        <label for="profAboutTitle">Título "Sobre el proyecto"</label>
+        <input id="profAboutTitle" type="text" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="profAboutText">Descripción "Sobre el proyecto"</label>
+        <textarea id="profAboutText" rows="3" maxlength="320"></textarea>
+      </div>
+      <button type="submit" class="btn primary">Guardar cambios</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL VISTA PREVIA PARA PROBAR EL JUEGO -->
+<div class="modal-backdrop hidden" id="previewModal" role="dialog" aria-modal="true">
+  <div class="modal player">
+    <div class="modal-head">
+      <h2 id="previewTitle">Probando juego</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a class="btn xs primary" id="previewExternal" href="#" target="_blank" rel="noopener noreferrer">Abrir en pestaña nueva ↗</a>
+        <button type="button" class="close-x" id="closePreviewModal">✕</button>
+      </div>
+    </div>
+    <div class="iframe-wrap">
+      <iframe id="previewFrame" src="about:blank" title="Vista previa del videojuego" allow="fullscreen"></iframe>
+    </div>
+    <p class="hint" style="margin-top:10px">Si el juego no carga dentro del recuadro, usá el botón "Abrir en pestaña nueva ↗".</p>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+(function(){
+  const OWNER_EMAIL = 'robinsonchagas0@gmail.com';
+
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyBR_YzuAbfezfrbd7I0CcLNCoXvJAQtdAg",
+    authDomain: "robinson-creador-digital.firebaseapp.com",
+    projectId: "robinson-creador-digital",
+    storageBucket: "robinson-creador-digital.firebasestorage.app",
+    messagingSenderId: "707578325335",
+    appId: "1:707578325335:web:6463789176c61e8fe63612",
+    measurementId: "G-8MSSPKHLJT"
+  };
+
+  const INITIAL_GAMES = [
+    {
+      id: 'hospital-aurora',
+      title: 'Hospital Aurora',
+      desc: 'Explorá esta creación y probá la experiencia de juego.',
+      category: 'Simulación',
+      status: 'Disponible para jugar',
+      cover: 'hospital',
+      emoji: '🏥',
+      url: 'https://robin007731.github.io/Hospital-aurora/'
+    }
+  ];
+
+  const INITIAL_PROFILE = {
+    heroLead: 'Este es el espacio donde comparto mis videojuegos, pruebas de jugabilidad y avances. Explorá los proyectos y probalos.',
+    aboutTitle: 'Robinson | Creador Digital',
+    aboutText: 'Un espacio personal para compartir los videojuegos que voy creando. Acá vas a encontrar pruebas, avances y nuevas versiones a medida que los proyectos crezcan.'
+  };
+
+  const KEYS = {
+    session: 'robinson_access_v3',
+    games: 'robinson_games_v1',
+    profile: 'robinson_profile_v1'
+  };
+
+  function escapeHtml(str){
+    return String(str || '').replace(/[&<>"']/g, s => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[s]));
+  }
+
+  function safeUrl(raw){
+    let url = String(raw || '').trim();
+    if(!url) return '';
+    if(!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    try{
+      const parsed = new URL(url);
+      if(parsed.protocol === 'http:' || parsed.protocol === 'https:') return parsed.href;
+    }catch(e){}
+    return '';
+  }
+
+  function getSession(){
+    try{ return JSON.parse(localStorage.getItem(KEYS.session) || 'null'); }catch(e){ return null; }
+  }
+  function setSession(obj){
+    if(obj) localStorage.setItem(KEYS.session, JSON.stringify(obj));
+    else localStorage.removeItem(KEYS.session);
+  }
+
+  function isOwner(){
+    const s = getSession();
+    return Boolean(
+      s &&
+      s.role === 'owner' &&
+      s.provider === 'Google' &&
+      (s.email || '').toLowerCase() === OWNER_EMAIL.toLowerCase()
+    );
+  }
+
+  function getGames(){
+    try{
+      const saved = localStorage.getItem(KEYS.games);
+      if(saved) return JSON.parse(saved);
+    }catch(e){}
+    return INITIAL_GAMES.slice();
+  }
+  function saveGames(list){
+    if(!isOwner()) return;
+    localStorage.setItem(KEYS.games, JSON.stringify(list));
+  }
+
+  function getProfile(){
+    try{
+      const saved = localStorage.getItem(KEYS.profile);
+      if(saved) return { ...INITIAL_PROFILE, ...JSON.parse(saved) };
+    }catch(e){}
+    return { ...INITIAL_PROFILE };
+  }
+  function saveProfile(prof){
+    if(!isOwner()) return;
+    localStorage.setItem(KEYS.profile, JSON.stringify(prof));
+  }
+
+  let toastTimer = null;
+  function showToast(msg){
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+  }
+
+  // Firebase Google Auth
+  let fbReady = null;
+  async function getFirebaseAuthKit(){
+    if(window.location.protocol !== 'http:' && window.location.protocol !== 'https:'){
+      throw new Error('El acceso con Google funciona cuando abrís la página desde GitHub Pages (https://).');
+    }
+    if(!fbReady){
+      fbReady = (async () => {
+        const [{ initializeApp }, authMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js')
+        ]);
+        const app = initializeApp(FIREBASE_CONFIG);
+        const auth = authMod.getAuth(app);
+        return { auth, ...authMod };
+      })();
+    }
+    return fbReady;
+  }
+
+  const btnGoogle = document.getElementById('btnLoginGoogle');
+  async function loginWithGoogle(){
+    const err = document.getElementById('accessError');
+    err.classList.add('hidden');
+    btnGoogle.disabled = true;
+    try{
+      const kit = await getFirebaseAuthKit();
+      const provider = new kit.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      const res = await kit.signInWithPopup(kit.auth, provider);
+      const email = (res.user.email || '').toLowerCase();
+
+      if(email === OWNER_EMAIL.toLowerCase()){
+        setSession({ role: 'owner', email, provider: 'Google' });
+        showToast('👑 Bienvenido Robinson. Modo Creador activado.');
+      }else{
+        setSession({ role: 'google', email: email || res.user.displayName || 'Usuario Google', provider: 'Google' });
+        showToast('Bienvenido. Podés ver y probar todos los juegos.');
+      }
+      accessModal.classList.add('hidden');
+      render();
+    }catch(e){
+      let msg = e && e.message ? e.message : 'No se pudo iniciar sesión con Google.';
+      if(e && e.code === 'auth/unauthorized-domain'){
+        msg = 'Dominio no autorizado en Firebase. Agregá "' + window.location.hostname + '" en Authentication → Settings → Authorized domains.';
+      }else if(e && e.code === 'auth/popup-closed-by-user'){
+        msg = 'Cerraste la ventana de Google antes de terminar.';
+      }
+      err.textContent = msg;
+      err.classList.remove('hidden');
+    }finally{
+      btnGoogle.disabled = false;
+    }
+  }
+
+  async function signOutFirebaseIfNeeded(){
+    try{
+      if(fbReady){
+        const kit = await fbReady;
+        await kit.signOut(kit.auth);
+      }
+    }catch(e){}
+  }
+
+  function render(){
+    const session = getSession();
+    const owner = isOwner();
+    const profile = getProfile();
+    const headerRight = document.getElementById('headerRight');
+    const adminBar = document.getElementById('adminBar');
+    const accessNotice = document.getElementById('accessNotice');
+
+    document.getElementById('heroLead').textContent = profile.heroLead;
+    document.getElementById('aboutTitle').textContent = profile.aboutTitle;
+    document.getElementById('aboutText').textContent = profile.aboutText;
+
+    if(owner){
+      adminBar.classList.remove('hidden');
+      accessNotice.textContent = 'Modo Creador activo: podés administrar tus juegos.';
+      headerRight.innerHTML = `
+        <span class="status"><span class="dot"></span> ${escapeHtml(session.email)} (Creador)</span>
+        <button type="button" class="btn xs secondary" id="btnSwitchUser">Salir</button>
+      `;
+    }else if(session && (session.role === 'email' || session.role === 'google')){
+      adminBar.classList.add('hidden');
+      accessNotice.textContent = 'Acceso de usuario (solo podés ver y probar los juegos).';
+      headerRight.innerHTML = `
+        <span class="status" title="${escapeHtml(session.email)}"><span class="dot reader"></span> ${escapeHtml(session.email)} · Solo lectura</span>
+        <button type="button" class="btn xs secondary" id="btnSwitchUser">Cambiar</button>
+      `;
+    }else{
+      adminBar.classList.add('hidden');
+      accessNotice.textContent = 'Modo invitado (solo podés ver y probar los juegos).';
+      headerRight.innerHTML = `
+        <span class="status"><span class="dot guest"></span> Invitado · Solo lectura</span>
+        <button type="button" class="btn xs primary" id="btnSwitchUser">Acceder</button>
+      `;
+    }
+
+    document.getElementById('btnSwitchUser').onclick = async () => {
+      await signOutFirebaseIfNeeded();
+      openAccessModal(true);
+    };
+
+    const query = (document.getElementById('searchGames').value || '').trim().toLowerCase();
+    const allGames = getGames();
+    const filtered = allGames.filter(g =>
+      !query ||
+      g.title.toLowerCase().includes(query) ||
+      g.desc.toLowerCase().includes(query) ||
+      (g.category || '').toLowerCase().includes(query)
+    );
+
+    document.getElementById('gameCount').textContent =
+      `${filtered.length} ${filtered.length === 1 ? 'proyecto' : 'proyectos'}`;
+
+    const grid = document.getElementById('gameGrid');
+    if(filtered.length === 0){
+      grid.innerHTML = `
+        <div class="empty">
+          <strong>No hay videojuegos para mostrar.</strong>
+          ${owner ? 'Hacé clic en "+ Agregar juego" arriba para publicar uno nuevo.' : 'Probá borrando el filtro de búsqueda.'}
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(g => {
+      const link = safeUrl(g.url) || '#';
+      return `
+        <article class="card">
+          <div class="cover ${escapeHtml(g.cover || 'hospital')}">
+            <span class="cover-label">${escapeHtml(g.status || 'Disponible para jugar')}</span>
+            <span class="emoji">${escapeHtml(g.emoji || '🎮')}</span>
+          </div>
+          <div class="card-body">
+            <h3>${escapeHtml(g.title)}</h3>
+            <p>${escapeHtml(g.desc)}</p>
+            <div class="card-foot">
+              <span class="tag">${escapeHtml(g.category || 'Juego')}</span>
+              <div class="play-group">
+                <button type="button" class="btn xs secondary" data-preview-id="${escapeHtml(g.id)}">▶ Probar</button>
+                <a class="play" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">JUGAR ↗</a>
+              </div>
+            </div>
+            ${owner ? `
+              <div class="owner-actions">
+                <button type="button" class="btn xs secondary" style="flex:1" data-edit-id="${escapeHtml(g.id)}">✏ Editar</button>
+                <button type="button" class="btn xs danger" style="flex:1" data-del-id="${escapeHtml(g.id)}">🗑 Eliminar</button>
+              </div>
+            ` : ''}
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-preview-id]').forEach(btn => {
+      btn.onclick = () => {
+        const g = allGames.find(x => x.id === btn.getAttribute('data-preview-id'));
+        if(g) openPreviewModal(g);
+      };
+    });
+
+    if(owner){
+      grid.querySelectorAll('[data-edit-id]').forEach(btn => {
+        btn.onclick = () => {
+          const g = allGames.find(x => x.id === btn.getAttribute('data-edit-id'));
+          if(g) openGameModal(g);
+        };
+      });
+      grid.querySelectorAll('[data-del-id]').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.getAttribute('data-del-id');
+          if(confirm('¿Seguro que querés eliminar este juego?')){
+            saveGames(getGames().filter(x => x.id !== id));
+            showToast('Videojuego eliminado.');
+            render();
+          }
+        };
+      });
+    }
+  }
+
+  // Access Modal
+  const accessModal = document.getElementById('accessModal');
+  const accessEmailInput = document.getElementById('accessEmail');
+  const closeAccessBtn = document.getElementById('closeAccessModal');
+
+  function openAccessModal(canClose){
+    document.getElementById('accessError').classList.add('hidden');
+    closeAccessBtn.classList.toggle('hidden', !canClose);
+    accessModal.classList.remove('hidden');
+  }
+
+  closeAccessBtn.onclick = () => accessModal.classList.add('hidden');
+  btnGoogle.onclick = loginWithGoogle;
+
+  document.getElementById('accessForm').onsubmit = (e) => {
+    e.preventDefault();
+    const err = document.getElementById('accessError');
+    const email = (accessEmailInput.value || '').trim().toLowerCase();
+    if(!email || !email.includes('@')){
+      err.textContent = 'Ingresá un correo válido.';
+      err.classList.remove('hidden');
+      return;
+    }
+
+    if(email === OWNER_EMAIL.toLowerCase()){
+      err.textContent = 'Por seguridad, para entrar como Robinson (Creador) usá el botón "Continuar con Google".';
+      err.classList.remove('hidden');
+      return;
+    }
+
+    setSession({ role: 'email', email });
+    accessModal.classList.add('hidden');
+    showToast('Bienvenido. Podés ver y probar todos los juegos.');
+    render();
+  };
+
+  document.getElementById('btnGuestAccess').onclick = () => {
+    setSession({ role: 'guest', email: '' });
+    accessModal.classList.add('hidden');
+    showToast('Entraste como invitado (solo ver y probar juegos).');
+    render();
+  };
+
+  // Game Modal (Owner only)
+  const gameModal = document.getElementById('gameModal');
+  function openGameModal(game){
+    if(!isOwner()) return;
+    document.getElementById('gameError').classList.add('hidden');
+    document.getElementById('gameModalTitle').textContent = game ? 'Editar videojuego' : 'Agregar videojuego';
+    document.getElementById('editGameId').value = game ? game.id : '';
+    document.getElementById('gameTitle').value = game ? game.title : '';
+    document.getElementById('gameUrl').value = game ? game.url : '';
+    document.getElementById('gameDesc').value = game ? game.desc : '';
+    document.getElementById('gameCategory').value = game ? game.category : 'Simulación';
+    document.getElementById('gameStatus').value = game ? game.status : 'Disponible para jugar';
+    document.getElementById('gameCover').value = game ? game.cover : 'hospital';
+    document.getElementById('gameEmoji').value = game ? game.emoji : '🎮';
+    gameModal.classList.remove('hidden');
+  }
+  document.getElementById('closeGameModal').onclick = () => gameModal.classList.add('hidden');
+  document.getElementById('btnAddGame').onclick = () => openGameModal();
+
+  document.querySelectorAll('#emojiPicker .emoji-opt').forEach(b => {
+    b.onclick = () => { document.getElementById('gameEmoji').value = b.textContent; };
+  });
+
+  document.getElementById('gameForm').onsubmit = (e) => {
+    e.preventDefault();
+    if(!isOwner()) return;
+    const err = document.getElementById('gameError');
+    const editId = document.getElementById('editGameId').value;
+    const title = document.getElementById('gameTitle').value.trim();
+    const validUrl = safeUrl(document.getElementById('gameUrl').value);
+    const desc = document.getElementById('gameDesc').value.trim();
+    const category = document.getElementById('gameCategory').value;
+    const status = document.getElementById('gameStatus').value;
+    const cover = document.getElementById('gameCover').value;
+    const emoji = document.getElementById('gameEmoji').value.trim() || '🎮';
+
+    if(!validUrl){
+      err.textContent = 'Ingresá una URL válida para el juego.';
+      err.classList.remove('hidden');
+      return;
+    }
+
+    const games = getGames();
+    if(editId){
+      const idx = games.findIndex(x => x.id === editId);
+      if(idx !== -1) games[idx] = { ...games[idx], title, url: validUrl, desc, category, status, cover, emoji };
+      showToast('✓ Juego actualizado.');
+    }else{
+      games.unshift({
+        id: 'g_' + Date.now().toString(36),
+        title, url: validUrl, desc, category, status, cover, emoji
+      });
+      showToast('✓ Juego agregado al catálogo.');
+    }
+    saveGames(games);
+    gameModal.classList.add('hidden');
+    render();
+  };
+
+  // Profile Edit Modal
+  const profileModal = document.getElementById('profileModal');
+  document.getElementById('btnEditProfile').onclick = () => {
+    if(!isOwner()) return;
+    const p = getProfile();
+    document.getElementById('profLead').value = p.heroLead;
+    document.getElementById('profAboutTitle').value = p.aboutTitle;
+    document.getElementById('profAboutText').value = p.aboutText;
+    profileModal.classList.remove('hidden');
+  };
+  document.getElementById('closeProfileModal').onclick = () => profileModal.classList.add('hidden');
+  document.getElementById('profileForm').onsubmit = (e) => {
+    e.preventDefault();
+    if(!isOwner()) return;
+    saveProfile({
+      heroLead: document.getElementById('profLead').value.trim(),
+      aboutTitle: document.getElementById('profAboutTitle').value.trim(),
+      aboutText: document.getElementById('profAboutText').value.trim()
+    });
+    profileModal.classList.add('hidden');
+    showToast('✓ Información actualizada.');
+    render();
+  };
+
+  document.getElementById('btnCopyExport').onclick = () => {
+    if(!isOwner()) return;
+    const code = 'const INITIAL_GAMES = ' + JSON.stringify(getGames(), null, 2) + ';';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(() => {
+        showToast('✓ Código INITIAL_GAMES copiado para actualizar tu HTML.');
+      });
+    }else{
+      prompt('Copiá este código y reemplazá INITIAL_GAMES en el archivo:', code);
+    }
+  };
+
+  // Preview Modal
+  const previewModal = document.getElementById('previewModal');
+  const previewFrame = document.getElementById('previewFrame');
+  function openPreviewModal(game){
+    const link = safeUrl(game.url) || '#';
+    document.getElementById('previewTitle').textContent = `${game.emoji || '🎮'} ${game.title}`;
+    document.getElementById('previewExternal').href = link;
+    previewFrame.src = link;
+    previewModal.classList.remove('hidden');
+  }
+  function closePreview(){
+    previewModal.classList.add('hidden');
+    previewFrame.src = 'about:blank';
+  }
+  document.getElementById('closePreviewModal').onclick = closePreview;
+  previewModal.addEventListener('click', (e) => { if(e.target === previewModal) closePreview(); });
+  gameModal.addEventListener('click', (e) => { if(e.target === gameModal) gameModal.classList.add('hidden'); });
+  profileModal.addEventListener('click', (e) => { if(e.target === profileModal) profileModal.classList.add('hidden'); });
+
+  document.getElementById('searchGames').oninput = render;
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  render();
+  if(!getSession()){
+    openAccessModal(false);
+  }
+})();
+</script>
+</body>
+</html>
